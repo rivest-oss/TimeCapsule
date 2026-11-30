@@ -77,6 +77,8 @@ namespace pucllay {
 		VECn_MATHOP_LIST(vec4)
 	} vec4;
 
+	#undef VECn_MATHOP_LIST
+
 	typedef struct rgb24p {
 		u8 r, g, b;
 
@@ -84,8 +86,6 @@ namespace pucllay {
 		rgb24p(float_t r, float_t g, float_t b);
 		rgb24p(u8 r, u8 g, u8 b);
 		rgb24p(u8 f);
-
-		VECn_MATHOP_LIST(rgb24p)
 	} rgb24p;
 
 	typedef struct rgba32p {
@@ -97,9 +97,5 @@ namespace pucllay {
 		rgba32p(rgb24p rgb, u8 a);
 		rgba32p(u8 f, u8 a);
 		rgba32p(u8 f);
-
-		VECn_MATHOP_LIST(rgba32p)
 	} rgba32p;
-
-	#undef VECn_MATHOP_LIST
 };

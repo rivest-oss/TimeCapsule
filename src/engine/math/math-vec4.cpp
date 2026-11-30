@@ -16,101 +16,100 @@
 ** "TimeCapsule". If not, see <https://www.gnu.org/licenses/>. 
 **/
 
-#include "../include/math.hpp"
+#include "../../include/math.hpp"
 #include <cmath>
 
 namespace pucllay {
-	vec2::vec2(float_t px, float_t py) {
-		x = px, y = py;
+	vec4::vec4(float_t px, float_t py, float_t pz, float_t pw) {
+		x = px, y = py, z = pz, w = pw;
 	};
-	vec2::vec2(float_t f) {
-		x = y = f;
+	vec4::vec4(vec3 xyz, float_t pw) {
+		x = xyz.x, y = xyz.y, z = xyz.z, w = pw;
 	};
-	vec2 vec2::operator*(vec2 v) {
-		return vec2 {
+	vec4::vec4(float_t f) {
+		x = y = w = z = f;
+	};
+	vec4 vec4::operator*(vec4 v) {
+		return vec4 {
 			x * v.x,
 			y * v.y,
 		};
 	};
-	vec2 vec2::operator/(vec2 v) {
-		return vec2 {
+	vec4 vec4::operator/(vec4 v) {
+		return vec4 {
 			x / v.x,
 			y / v.y,
 		};
 	};
-	vec2 vec2::operator+(vec2 v) {
-		return vec2 {
+	vec4 vec4::operator+(vec4 v) {
+		return vec4 {
 			x + v.x,
 			y + v.y,
 		};
 	};
-	vec2 vec2::operator-(vec2 v) {
-		return vec2 {
+	vec4 vec4::operator-(vec4 v) {
+		return vec4 {
 			x - v.x,
 			y - v.y,
 		};
 	};
-	vec2 vec2::operator*=(vec2 v) {
+	vec4 vec4::operator*=(vec4 v) {
 		x *= v.x;
 		y *= v.y;
 		return v;
 	};
-	vec2 vec2::operator/=(vec2 v) {
+	vec4 vec4::operator/=(vec4 v) {
 		x /= v.x;
 		y /= v.y;
 		return v;
 	};
-	vec2 vec2::operator+=(vec2 v) {
+	vec4 vec4::operator+=(vec4 v) {
 		x += v.x;
 		y += v.y;
 		return v;
 	};
-	vec2 vec2::operator-=(vec2 v) {
+	vec4 vec4::operator-=(vec4 v) {
 		x -= v.x;
 		y -= v.y;
 		return v;
 	};
-	float_t vec2::dot(vec2 v) {
+	float_t vec4::dot(vec4 v) {
 		return x*v.x + y*v.y;
 	};
-	float_t vec2::cross(vec2 v) {
-		return x*v.y - y*v.x;
-	};
-	float_t vec2::dist(vec2 v) {
-		float_t px = v.x - x;
-		float_t py = v.y - y;
+	float_t vec4::dist(vec4 v) {
+		float_t px = x - v.x;
+		float_t py = y - v.y;
 		return sqrtf(px*px + py*py);
 	};
-	float_t vec2::sqr_dist(vec2 v) {
-		float_t px = v.x - x;
-		float_t py = v.y - y;
+	float_t vec4::sqr_dist(vec4 v) {
+		float_t px = x - v.x;
+		float_t py = y - v.y;
 		return px*px + py*py;
 	};
-	float_t vec2::length(void) {
+	float_t vec4::length(void) {
 		return sqrtf(x*x + y*y);
 	};
-	float_t vec2::sqr_length(void) {
+	float_t vec4::sqr_length(void) {
 		return x*x + y*y;
 	};
-	vec2 vec2::negate(void) {
-		return vec2 {
+	vec4 vec4::negate(void) {
+		return vec4 {
 			-x,
 			-y,
 		};
 	};
-	vec2 vec2::normalize(void) {
+	vec4 vec4::normalize(void) {
 		float_t len = length();
-		if(len > 0.f) {
-			len = 1.f / len;
-			return vec2 {
+		if(len > 0.f)
+			return vec4 {
 				x * len,
 				y * len,
 			};
-		} else
-			return vec2 { 0.f, 0.f };
+		else
+			return vec4 { 0.f, 0.f };
 	};
-	vec2 vec2::lerp(vec2 b, float t) {
-		return vec2 {
+	vec4 vec4::lerp(vec4 b, float t) {
+		return vec4 {
 			pucllay::lerp(x, b.x, t),
 			pucllay::lerp(y, b.y, t),
 		};
