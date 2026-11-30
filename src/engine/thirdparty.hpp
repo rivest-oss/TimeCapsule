@@ -17,19 +17,9 @@
 **/
 
 #pragma once
-#include "gl.hpp"
-
-#define timecapsule_should_render_debug_screen true
-
-namespace timecapsule {
-	typedef struct game_render_textures_t {
-		Raylib::RenderTexture2D game_play;
-		Raylib::RenderTexture2D world_debug;
-
-		static const int dontchange_game_play_downscaled_len = 3;
-		Raylib::RenderTexture2D game_play_downscaled[dontchange_game_play_downscaled_len];
-		
-		void unload(void);
-		int resize(int game_w, int game_h, int debug_w, int debug_h);
-	} game_render_textures_t;
-};
+#include <SDL3/SDL.h>
+#include <SDL3_net/SDL_net.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#include <SDL3/SDL_opengl.h>
+#include <cstdio>
+#include <cstdlib>

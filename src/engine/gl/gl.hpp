@@ -18,8 +18,7 @@
 
 #pragma once
 
-namespace timecapsule {
-	typedef struct config_t {} config_t;
-
-	config_t read_config_from_args(int argc, const char **argv);
+namespace pucllay::gl {
+	int init(void);
+	void deinit(void);
 };
